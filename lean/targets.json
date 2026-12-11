@@ -24,6 +24,30 @@
           "value": "该逐信道判据用初态 Schmidt 坐标中的三个 Bloch 列向量及位移向量，确定哪些非幺量子比特信道能把给定纯初态转化为可用的普适量子隐形传态资源。"
         }
       },
+      "review": {
+        "boundary_cases": "The Bell and product endpoints, unital channels, and the classical fidelity equality are excluded by their respective strict hypotheses or conclusions. The determinant sign fixes the orientation of the local canonical form.",
+        "correspondence": {
+          "conclusion": "The target classifies each channel by a biconditional relating its output usefulness to orthogonal Bloch columns with equal squared length above one ninth and positive determinant.",
+          "correspondence": "The output is the one-sided Kraus sum. The Pauli Y sign changes the orientation between the transposed output correlation matrix and the Bloch column matrix. The negative isotropic canonical form corresponds to positive orientation of the Bloch columns.",
+          "definitions": "Section Two gives Pauli correlations, the locally rotated canonical state, the optimal fidelity and deviation, and the finite Kraus description of channels. The opening of Section Five, subsection B, specifies the Schmidt state.",
+          "hypotheses": "All strictly intermediate Schmidt weights and all finite, trace-preserving non-unital Kraus families on Bob are quantified. Choosing Schmidt axes absorbs the input-side basis on Bob into the channel and leaves an irrelevant local basis choice on Alice.",
+          "reviewer": "site-review-scaOsbQLpPmHfXJaK83XMfe4wgwXi_tZs60cwmEJ24Y",
+          "scope": "The target covers classification for each nonmaximally entangled pure input sent through one non-unital qubit channel on Bob. Page fifteen contains the separate critical concurrence question. The third right-column paragraph on page sixteen discusses two channels, mixed inputs, and higher dimensions.",
+          "source_statement": "The final sentence of the first right-column paragraph on page sixteen of arXiv version two asks to characterize all non-unital channels yielding a useful universal teleportation resource from a nonmaximally entangled two-qubit pure input."
+        },
+        "dependencies": "The stated proposition imports Mathlib and uses matrix adjoints, tensor products, trace, unitary matrices, real square roots, Gram matrices, and determinants. The source comparison uses the canonical fidelity and deviation criterion of Section Two and the setup of Section Five.",
+        "domains": "The input Schmidt parameter and Pauli correlations are real, and each Kraus operator is a complex two by two matrix. The output acts on the ordered tensor product of the Alice and Bob qubits. The channel family size is arbitrary and finite.",
+        "evidence": {
+          "audit_sha256": "b6c6dc38408b7745719a8f108764e97a4249e658d7e2db8bd150f81d186917e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b61590cea637d5e0dfc33ff906d6ad1b88727eb9e9409e90bfe9d4a0f7b27bf8"
+        },
+        "nonvacuity": "The Schmidt interval contains three quarters and the reset channel meets the channel hypotheses while failing usefulness. The archived critical concurrence result contains successful non-unital examples above the threshold.",
+        "preparer": "site-publication-09d9d7533b9a34ca5e8ec7708f78083f67458738",
+        "reviewer": "site-review-scaOsbQLpPmHfXJaK83XMfe4wgwXi_tZs60cwmEJ24Y",
+        "source_sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c",
+        "target_digest": "b7f2ab5cfeadb8e2d86b42db22e917c630f816c36c76be0f67df65d44aaf7782"
+      },
       "source": {
         "authors": [
           "Arkaprabha Ghosal",
@@ -36,7 +60,7 @@
         "revision": "09d9d7533b9a34ca5e8ec7708f78083f67458738",
         "sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7f2ab5cfeadb8e2d86b42db22e917c630f816c36c76be0f67df65d44aaf7782"
     }
   }
