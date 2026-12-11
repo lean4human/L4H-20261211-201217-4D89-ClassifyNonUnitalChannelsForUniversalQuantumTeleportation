@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write the input as $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$, with $1/2<a<1$. For the channel $\\Phi$ on Bob's qubit, take its real Bloch matrix $M$ and displacement $b$, in Pauli order $X,Y,Z$ with indices $1,2,3$, given by",
+      "id": "schmidt-input",
+      "lean_fragment": "/-- The Schmidt-form input vector, with Alice as the first tensor factor. -/\nnoncomputable def TeleportationChannelClassification.psi (a : ℝ) (p : Fin 2 × Fin 2) : ℂ :=\n  if p = (0, 0) then (Real.sqrt a : ℂ)\n  else if p = (1, 1) then (Real.sqrt (1 - a) : ℂ)\n  else 0\n\nnoncomputable def TeleportationChannelClassification.initial (a : ℝ) : TeleportationChannelClassification.TwoQubitMatrix :=\n  Matrix.vecMulVec (TeleportationChannelClassification.psi a) (star (TeleportationChannelClassification.psi a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\Phi$ ranges over all completely positive trace-preserving qubit channels with $\\Phi(I_2)\\ne I_2$. Equivalently, take an arbitrary finite family of complex two-by-two Kraus matrices with\n$$\n\\Phi(A)=\\sum_k K_k A K_k^\\dagger,\\qquad\n\\sum_k K_k^\\dagger K_k=I_2,\\qquad \\sum_k K_kK_k^\\dagger\\ne I_2.\n$$",
+      "id": "kraus-channel-domain",
+      "lean_fragment": "def TeleportationChannelClassification.IsKrausChannel {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : Prop :=\n  ∑ k, (K k)ᴴ * K k = 1\n\ndef TeleportationChannelClassification.NonUnital {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : Prop :=\n  ∑ k, K k * (K k)ᴴ ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice's qubit is kept, so the shared output is $\\rho_{a,\\Phi}=(\\operatorname{id}\\otimes\\Phi)(|\\Psi_a\\rangle\\langle\\Psi_a|)$. For a two-qubit state $\\rho$, usefulness for UQT means maximal average fidelity strictly greater than $2/3$ and zero fidelity deviation in the optimal protocol. In the paper's canonical form this is equivalent to the existence of single-qubit unitaries $U,V$ and a real $t>1/3$ such that, for $\\rho'=(U\\otimes V)\\rho(U\\otimes V)^\\dagger$,",
+      "id": "one-sided-output",
+      "lean_fragment": "/-- The shared output after the channel acts on Bob's qubit. -/\nnoncomputable def TeleportationChannelClassification.out {m : ℕ} (a : ℝ)\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : TeleportationChannelClassification.TwoQubitMatrix :=\n  let L : Fin m → TeleportationChannelClassification.TwoQubitMatrix :=\n    fun k => (1 : TeleportationChannelClassification.QubitMatrix) ⊗ₖ K k\n  ∑ k, L k * TeleportationChannelClassification.initial a * (L k)ᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice's qubit is kept, so the shared output is $\\rho_{a,\\Phi}=(\\operatorname{id}\\otimes\\Phi)(|\\Psi_a\\rangle\\langle\\Psi_a|)$. For a two-qubit state $\\rho$, usefulness for UQT means maximal average fidelity strictly greater than $2/3$ and zero fidelity deviation in the optimal protocol. In the paper's canonical form this is equivalent to the existence of single-qubit unitaries $U,V$ and a real $t>1/3$ such that, for $\\rho'=(U\\otimes V)\\rho(U\\otimes V)^\\dagger$,\n$$\nT(\\rho')=-t I_3,\\qquad T(\\rho')_{ij}=\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\rho'(\\sigma_i\\otimes\\sigma_j)\\bigr).\n$$",
+      "id": "useful-universal-output",
+      "lean_fragment": "/-- The Pauli matrices in the order X, Y, Z. -/\nnoncomputable def TeleportationChannelClassification.pauli (i : Fin 3) : TeleportationChannelClassification.QubitMatrix :=\n  let X : TeleportationChannelClassification.QubitMatrix := !![0, 1; 1, 0]\n  let Z : TeleportationChannelClassification.QubitMatrix := !![1, 0; 0, -1]\n  ![X, Complex.I • (X * Z), Z] i\n\nnoncomputable def TeleportationChannelClassification.corr (ρ : TeleportationChannelClassification.TwoQubitMatrix)\n    (i j : Fin 3) : ℝ :=\n  (Matrix.trace (ρ * (TeleportationChannelClassification.pauli i ⊗ₖ TeleportationChannelClassification.pauli j))).re\n\n/-- The paper's usefulness and universality criterion in a local unitary frame. -/\ndef TeleportationChannelClassification.UsefulUQT (ρ : TeleportationChannelClassification.TwoQubitMatrix) : Prop :=\n  ∃ (U V : TeleportationChannelClassification.QubitMatrix) (t : ℝ),\n    U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧ V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧ (1 / 3 : ℝ) < t ∧\n      TeleportationChannelClassification.corr ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) =\n        fun i j => if i = j then -t else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the input as $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$, with $1/2<a<1$. For the channel $\\Phi$ on Bob's qubit, take its real Bloch matrix $M$ and displacement $b$, in Pauli order $X,Y,Z$ with indices $1,2,3$, given by\n$$\nM_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(\\sigma_j)\\sigma_i\\bigr),\n\\qquad\nb_i=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(I_2)\\sigma_i\\bigr).\n$$",
+      "id": "bloch-matrix-and-displacement",
+      "lean_fragment": "noncomputable def TeleportationChannelClassification.applyChannel {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix)\n    (A : TeleportationChannelClassification.QubitMatrix) :\n    TeleportationChannelClassification.QubitMatrix :=\n  ∑ k, K k * A * (K k)ᴴ\n\nnoncomputable def TeleportationChannelClassification.blochCoordinate\n    (A : TeleportationChannelClassification.QubitMatrix) (i : Fin 3) : ℝ :=\n  (Matrix.trace (A * TeleportationChannelClassification.pauli i)).re / 2\n\nnoncomputable def TeleportationChannelClassification.channelMatrix {m : ℕ}\n    (a : ℝ) (K : Fin m → TeleportationChannelClassification.QubitMatrix) :\n    Matrix (Fin 3) (Fin 3) ℝ :=\n  let c := 2 * Real.sqrt (a * (1 - a))\n  let r := 2 * a - 1\n  let M : Matrix (Fin 3) (Fin 3) ℝ := fun i j =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K\n        (TeleportationChannelClassification.pauli j)) i\n  let b : Fin 3 → ℝ := fun i =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K 1) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $c=2\\sqrt{a(1-a)}$ and $r=2a-1$, form the real matrix with the three indicated columns\n$$\nQ=\\begin{bmatrix}cM_{\\cdot 1}&cM_{\\cdot 2}&M_{\\cdot 3}+rb\\end{bmatrix},\n\\qquad G=Q^{\\mathsf T}Q, \\qquad s=G_{11}.\n$$",
+      "id": "three-columns-and-gram-matrix",
+      "lean_fragment": "noncomputable def TeleportationChannelClassification.channelMatrix {m : ℕ}\n    (a : ℝ) (K : Fin m → TeleportationChannelClassification.QubitMatrix) :\n    Matrix (Fin 3) (Fin 3) ℝ :=\n  let c := 2 * Real.sqrt (a * (1 - a))\n  let r := 2 * a - 1\n  let M : Matrix (Fin 3) (Fin 3) ℝ := fun i j =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K\n        (TeleportationChannelClassification.pauli j)) i\n  let b : Fin 3 → ℝ := fun i =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K 1) i\n  fun i j => ![c * M i 0, c * M i 1, M i 2 + r * b i] j\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, (1 / 2 : ℝ) < a → a < 1 →\n    ∀ (m : ℕ) (K : Fin m → TeleportationChannelClassification.QubitMatrix),\n      TeleportationChannelClassification.IsKrausChannel K →\n      TeleportationChannelClassification.NonUnital K →\n      let Q := TeleportationChannelClassification.channelMatrix a K\n      let G := Q.transpose * Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $a$ and every such $\\Phi$, the shared output is useful for UQT if and only if\n$$\nG=sI_3,\\qquad s>\\tfrac19,\\qquad \\det Q>0.\n$$",
+      "id": "channelwise-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : ℝ, (1 / 2 : ℝ) < a → a < 1 →\n    ∀ (m : ℕ) (K : Fin m → TeleportationChannelClassification.QubitMatrix),\n      TeleportationChannelClassification.IsKrausChannel K →\n      TeleportationChannelClassification.NonUnital K →\n      let Q := TeleportationChannelClassification.channelMatrix a K\n      let G := Q.transpose * Q\n      TeleportationChannelClassification.UsefulUQT\n          (TeleportationChannelClassification.out a K) ↔\n        G = G 0 0 • (1 : Matrix (Fin 3) (Fin 3) ℝ) ∧\n          (1 / 9 : ℝ) < G 0 0 ∧ 0 < Q.det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09d9d7533b9a34ca5e8ec7708f78083f67458738",
+  "reading": {
+    "en": {
+      "contribution": "This formalization specifies the complete classification by requiring the three adjusted Bloch columns to be mutually orthogonal, to have a common squared length strictly above one ninth, and to have positive orientation in the Schmidt coordinates of the input.",
+      "credit": "Arkaprabha Ghosal, Debarshi Das and Subhashish Banerjee pose the complete classification in the conclusion of their paper. They analyze specific channels in the preceding section. TrureTuring determines the exact critical concurrence for existence of a successful channel.",
+      "motivation": "Universal quantum teleportation requires optimal average fidelity above the classical limit and the same fidelity for every pure input. The problem asks which channels can create such a shared resource from a given nonmaximally entangled pure pair.",
+      "statement": "Classify all non-unital qubit channels whose action on one half of a non-maximally entangled two-qubit pure state yields a shared resource useful for universal quantum teleportation (UQT). Prove the following classification in the Schmidt coordinates of the input.\n\nWrite the input as $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$, with $1/2<a<1$. For the channel $\\Phi$ on Bob's qubit, take its real Bloch matrix $M$ and displacement $b$, in Pauli order $X,Y,Z$ with indices $1,2,3$, given by\n$$\nM_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(\\sigma_j)\\sigma_i\\bigr),\n\\qquad\nb_i=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(I_2)\\sigma_i\\bigr).\n$$\nWith $c=2\\sqrt{a(1-a)}$ and $r=2a-1$, form the real matrix with the three indicated columns\n$$\nQ=\\begin{bmatrix}cM_{\\cdot 1}&cM_{\\cdot 2}&M_{\\cdot 3}+rb\\end{bmatrix},\n\\qquad G=Q^{\\mathsf T}Q, \\qquad s=G_{11}.\n$$\nFor every such $a$ and every such $\\Phi$, the shared output is useful for UQT if and only if\n$$\nG=sI_3,\\qquad s>\\tfrac19,\\qquad \\det Q>0.\n$$",
+      "title": "Which non-unital qubit channels enable universal quantum teleportation?"
+    },
+    "zh": {
+      "contribution": "本形式化用初态的施密特坐标给出逐信道分类，要求经过调整的三个布洛赫列向量两两正交、公共平方长度严格大于九分之一，并且三列具有正取向。",
+      "credit": "阿卡普拉巴·戈萨尔、德巴希·达斯和苏巴希什·班纳吉在二〇二一年论文的结论中提出完整分类，并在前文分析具体信道。TrureTuring 确定了成功信道存在所需的精确临界纠缠度。",
+      "motivation": "普适量子隐形传态要求最大平均保真度超过经典界，并且对每个纯输入取得相同的保真度。该问题考察从给定的非最大纠缠纯态出发，哪些单侧信道能够生成这样的共享资源。",
+      "statement": "完整刻画使非最大纠缠双量子比特纯态经过单侧作用后可用作普适量子隐形传态（UQT）资源的所有非幺量子比特信道。证明以下用初态的 Schmidt 坐标给出的分类。\n\n将初态写为 $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$，其中 $1/2<a<1$。设 $\\Phi$ 作用于 Bob 的量子比特。按 Pauli 矩阵 $X,Y,Z$ 的顺序定义信道的实 Bloch 矩阵 $M$ 和位移向量 $b$，指标取 $1,2,3$\n$$\nM_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(\\sigma_j)\\sigma_i\\bigr),\n\\qquad\nb_i=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(I_2)\\sigma_i\\bigr).\n$$\n令 $c=2\\sqrt{a(1-a)}$、$r=2a-1$，构造以所示三个向量为列的实矩阵\n$$\nQ=\\begin{bmatrix}cM_{\\cdot 1}&cM_{\\cdot 2}&M_{\\cdot 3}+rb\\end{bmatrix},\n\\qquad G=Q^{\\mathsf T}Q, \\qquad s=G_{11}.\n$$\n对每个这样的 $a$ 和每条这样的 $\\Phi$，共享输出态可用于 UQT，当且仅当\n$$\nG=sI_3,\\qquad s>\\tfrac19,\\qquad \\det Q>0.\n$$",
+      "title": "哪些非幺量子比特信道能实现普适量子隐形传态？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201217-4D89-ClassifyNonUnitalChannelsForUniversalQuantumTeleportation",
+  "review_scope": {
+    "boundary_cases": "The Bell and product endpoints, unital channels, and the classical fidelity equality are excluded by their respective strict hypotheses or conclusions. The determinant sign fixes the orientation of the local canonical form.",
+    "correspondence": {
+      "conclusion": "The target classifies each channel by a biconditional relating its output usefulness to orthogonal Bloch columns with equal squared length above one ninth and positive determinant.",
+      "correspondence": "The output is the one-sided Kraus sum. The Pauli Y sign changes the orientation between the transposed output correlation matrix and the Bloch column matrix. The negative isotropic canonical form corresponds to positive orientation of the Bloch columns.",
+      "definitions": "Section Two gives Pauli correlations, the locally rotated canonical state, the optimal fidelity and deviation, and the finite Kraus description of channels. The opening of Section Five, subsection B, specifies the Schmidt state.",
+      "hypotheses": "All strictly intermediate Schmidt weights and all finite, trace-preserving non-unital Kraus families on Bob are quantified. Choosing Schmidt axes absorbs the input-side basis on Bob into the channel and leaves an irrelevant local basis choice on Alice.",
+      "reviewer": "site-review-scaOsbQLpPmHfXJaK83XMfe4wgwXi_tZs60cwmEJ24Y",
+      "scope": "The target covers classification for each nonmaximally entangled pure input sent through one non-unital qubit channel on Bob. Page fifteen contains the separate critical concurrence question. The third right-column paragraph on page sixteen discusses two channels, mixed inputs, and higher dimensions.",
+      "source_statement": "The final sentence of the first right-column paragraph on page sixteen of arXiv version two asks to characterize all non-unital channels yielding a useful universal teleportation resource from a nonmaximally entangled two-qubit pure input."
+    },
+    "dependencies": "The stated proposition imports Mathlib and uses matrix adjoints, tensor products, trace, unitary matrices, real square roots, Gram matrices, and determinants. The source comparison uses the canonical fidelity and deviation criterion of Section Two and the setup of Section Five.",
+    "domains": "The input Schmidt parameter and Pauli correlations are real, and each Kraus operator is a complex two by two matrix. The output acts on the ordered tensor product of the Alice and Bob qubits. The channel family size is arbitrary and finite.",
+    "nonvacuity": "The Schmidt interval contains three quarters and the reset channel meets the channel hypotheses while failing usefulness. The archived critical concurrence result contains successful non-unital examples above the threshold.",
+    "preparer": "site-publication-09d9d7533b9a34ca5e8ec7708f78083f67458738",
+    "reviewer": "site-review-scaOsbQLpPmHfXJaK83XMfe4wgwXi_tZs60cwmEJ24Y",
+    "source_sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c",
+    "target_digest": "b7f2ab5cfeadb8e2d86b42db22e917c630f816c36c76be0f67df65d44aaf7782"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arkaprabha Ghosal",
+      "Debarshi Das",
+      "Subhashish Banerjee"
+    ],
+    "locator": "arXiv 2102.02054v2. Section Seven, printed and PDF page sixteen, final sentence of the first paragraph in the right column. The input and channel setup appear at the opening of Section Five, subsection B, on page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Ghosal, Das and Banerjee pose the classification in the conclusion. In Section Five, subsection B, they treat particular non-unital channels. Their Proposition Six concerns a Bell input, and their Proposition Eight concerns unital channels. TrureTuring determines the exact critical concurrence for the existence of a successful channel. The present formulation expresses the classification in Bloch coordinates.",
+    "revision": "09d9d7533b9a34ca5e8ec7708f78083f67458738",
+    "sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c"
+  },
+  "source_digest": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c",
+  "sources": {
+    "README.md": {
+      "sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Kronecker\n\nabbrev TeleportationChannelClassification.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev TeleportationChannelClassification.TwoQubitMatrix :=\n  Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- The Schmidt-form input vector, with Alice as the first tensor factor. -/\nnoncomputable def TeleportationChannelClassification.psi (a : ℝ) (p : Fin 2 × Fin 2) : ℂ :=\n  if p = (0, 0) then (Real.sqrt a : ℂ)\n  else if p = (1, 1) then (Real.sqrt (1 - a) : ℂ)\n  else 0\n\nnoncomputable def TeleportationChannelClassification.initial (a : ℝ) : TeleportationChannelClassification.TwoQubitMatrix :=\n  Matrix.vecMulVec (TeleportationChannelClassification.psi a) (star (TeleportationChannelClassification.psi a))\n\ndef TeleportationChannelClassification.IsKrausChannel {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : Prop :=\n  ∑ k, (K k)ᴴ * K k = 1\n\ndef TeleportationChannelClassification.NonUnital {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : Prop :=\n  ∑ k, K k * (K k)ᴴ ≠ 1\n\n/-- The shared output after the channel acts on Bob's qubit. -/\nnoncomputable def TeleportationChannelClassification.out {m : ℕ} (a : ℝ)\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix) : TeleportationChannelClassification.TwoQubitMatrix :=\n  let L : Fin m → TeleportationChannelClassification.TwoQubitMatrix :=\n    fun k => (1 : TeleportationChannelClassification.QubitMatrix) ⊗ₖ K k\n  ∑ k, L k * TeleportationChannelClassification.initial a * (L k)ᴴ\n\n/-- The Pauli matrices in the order X, Y, Z. -/\nnoncomputable def TeleportationChannelClassification.pauli (i : Fin 3) : TeleportationChannelClassification.QubitMatrix :=\n  let X : TeleportationChannelClassification.QubitMatrix := !![0, 1; 1, 0]\n  let Z : TeleportationChannelClassification.QubitMatrix := !![1, 0; 0, -1]\n  ![X, Complex.I • (X * Z), Z] i\n\nnoncomputable def TeleportationChannelClassification.corr (ρ : TeleportationChannelClassification.TwoQubitMatrix)\n    (i j : Fin 3) : ℝ :=\n  (Matrix.trace (ρ * (TeleportationChannelClassification.pauli i ⊗ₖ TeleportationChannelClassification.pauli j))).re\n\n/-- The paper's usefulness and universality criterion in a local unitary frame. -/\ndef TeleportationChannelClassification.UsefulUQT (ρ : TeleportationChannelClassification.TwoQubitMatrix) : Prop :=\n  ∃ (U V : TeleportationChannelClassification.QubitMatrix) (t : ℝ),\n    U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧ V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧ (1 / 3 : ℝ) < t ∧\n      TeleportationChannelClassification.corr ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) =\n        fun i j => if i = j then -t else 0\n\nnoncomputable def TeleportationChannelClassification.applyChannel {m : ℕ}\n    (K : Fin m → TeleportationChannelClassification.QubitMatrix)\n    (A : TeleportationChannelClassification.QubitMatrix) :\n    TeleportationChannelClassification.QubitMatrix :=\n  ∑ k, K k * A * (K k)ᴴ\n\nnoncomputable def TeleportationChannelClassification.blochCoordinate\n    (A : TeleportationChannelClassification.QubitMatrix) (i : Fin 3) : ℝ :=\n  (Matrix.trace (A * TeleportationChannelClassification.pauli i)).re / 2\n\nnoncomputable def TeleportationChannelClassification.channelMatrix {m : ℕ}\n    (a : ℝ) (K : Fin m → TeleportationChannelClassification.QubitMatrix) :\n    Matrix (Fin 3) (Fin 3) ℝ :=\n  let c := 2 * Real.sqrt (a * (1 - a))\n  let r := 2 * a - 1\n  let M : Matrix (Fin 3) (Fin 3) ℝ := fun i j =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K\n        (TeleportationChannelClassification.pauli j)) i\n  let b : Fin 3 → ℝ := fun i =>\n    TeleportationChannelClassification.blochCoordinate\n      (TeleportationChannelClassification.applyChannel K 1) i\n  fun i j => ![c * M i 0, c * M i 1, M i 2 + r * b i] j\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, (1 / 2 : ℝ) < a → a < 1 →\n    ∀ (m : ℕ) (K : Fin m → TeleportationChannelClassification.QubitMatrix),\n      TeleportationChannelClassification.IsKrausChannel K →\n      TeleportationChannelClassification.NonUnital K →\n      let Q := TeleportationChannelClassification.channelMatrix a K\n      let G := Q.transpose * Q\n      TeleportationChannelClassification.UsefulUQT\n          (TeleportationChannelClassification.out a K) ↔\n        G = G 0 0 • (1 : Matrix (Fin 3) (Fin 3) ℝ) ∧\n          (1 / 9 : ℝ) < G 0 0 ∧ 0 < Q.det\n",
+    "state": "preparing",
+    "target_digest": "b7f2ab5cfeadb8e2d86b42db22e917c630f816c36c76be0f67df65d44aaf7782"
+  },
+  "target_id": "proposition"
+}
