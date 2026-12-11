@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-201217-4D89-ClassifyNonUnitalChannelsForUniversalQuantumTeleportation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify all non-unital qubit channels whose action on one half of a non-maximally entangled two-qubit pure state yields a shared resource useful for universal quantum teleportation (UQT). Prove the following classification in the Schmidt coordinates of the input.\n\nWrite the input as $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$, with $1/2<a<1$. For the channel $\\Phi$ on Bob's qubit, take its real Bloch matrix $M$ and displacement $b$, in Pauli order $X,Y,Z$ with indices $1,2,3$, given by\n$$\nM_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(\\sigma_j)\\sigma_i\\bigr),\n\\qquad\nb_i=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(I_2)\\sigma_i\\bigr).\n$$\nWith $c=2\\sqrt{a(1-a)}$ and $r=2a-1$, form the real matrix with the three indicated columns\n$$\nQ=\\begin{bmatrix}cM_{\\cdot 1}&cM_{\\cdot 2}&M_{\\cdot 3}+rb\\end{bmatrix},\n\\qquad G=Q^{\\mathsf T}Q, \\qquad s=G_{11}.\n$$\nFor every such $a$ and every such $\\Phi$, the shared output is useful for UQT if and only if\n$$\nG=sI_3,\\qquad s>\\tfrac19,\\qquad \\det Q>0.\n$$",
+          "title": "Which non-unital qubit channels enable universal quantum teleportation?",
+          "value": "A channel-by-channel criterion identifies every non-unital qubit channel that yields a useful universal teleportation resource for the given pure input. It uses the three Bloch columns and the displacement of the channel in the Schmidt axes of the input."
+        },
+        "zh": {
+          "statement": "完整刻画使非最大纠缠双量子比特纯态经过单侧作用后可用作普适量子隐形传态（UQT）资源的所有非幺量子比特信道。证明以下用初态的 Schmidt 坐标给出的分类。\n\n将初态写为 $|\\Psi_a\\rangle=\\sqrt{a}|00\\rangle+\\sqrt{1-a}|11\\rangle$，其中 $1/2<a<1$。设 $\\Phi$ 作用于 Bob 的量子比特。按 Pauli 矩阵 $X,Y,Z$ 的顺序定义信道的实 Bloch 矩阵 $M$ 和位移向量 $b$，指标取 $1,2,3$\n$$\nM_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(\\sigma_j)\\sigma_i\\bigr),\n\\qquad\nb_i=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\Phi(I_2)\\sigma_i\\bigr).\n$$\n令 $c=2\\sqrt{a(1-a)}$、$r=2a-1$，构造以所示三个向量为列的实矩阵\n$$\nQ=\\begin{bmatrix}cM_{\\cdot 1}&cM_{\\cdot 2}&M_{\\cdot 3}+rb\\end{bmatrix},\n\\qquad G=Q^{\\mathsf T}Q, \\qquad s=G_{11}.\n$$\n对每个这样的 $a$ 和每条这样的 $\\Phi$，共享输出态可用于 UQT，当且仅当\n$$\nG=sI_3,\\qquad s>\\tfrac19,\\qquad \\det Q>0.\n$$",
+          "title": "哪些非幺量子比特信道能实现普适量子隐形传态？",
+          "value": "该逐信道判据用初态 Schmidt 坐标中的三个 Bloch 列向量及位移向量，确定哪些非幺量子比特信道能把给定纯初态转化为可用的普适量子隐形传态资源。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arkaprabha Ghosal",
+          "Debarshi Das",
+          "Subhashish Banerjee"
+        ],
+        "locator": "arXiv 2102.02054v2. Section Seven, printed and PDF page sixteen, final sentence of the first paragraph in the right column. The input and channel setup appear at the opening of Section Five, subsection B, on page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Ghosal, Das and Banerjee pose the classification in the conclusion. In Section Five, subsection B, they treat particular non-unital channels. Their Proposition Six concerns a Bell input, and their Proposition Eight concerns unital channels. TrureTuring determines the exact critical concurrence for the existence of a successful channel. The present formulation expresses the classification in Bloch coordinates.",
+        "revision": "09d9d7533b9a34ca5e8ec7708f78083f67458738",
+        "sha256": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c"
+      },
+      "state": "preparing",
+      "target_digest": "b7f2ab5cfeadb8e2d86b42db22e917c630f816c36c76be0f67df65d44aaf7782"
+    }
+  }
 }
