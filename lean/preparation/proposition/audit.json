@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint is a Bell input and the upper endpoint is a product input. Both are excluded by strict comparisons.",
+      "clause": "schmidt-input",
+      "conclusion": "The coefficient convention gives the same normalized rank one input density in the manuscript and in the frozen definition.",
+      "definitions": "The ket has the two nonnegative square root coefficients at the matching computational basis pairs. The outer product conjugates the second vector.",
+      "dependencies": "The definition uses real square roots, complex scalars, and ordered computational bases. The admissible interval controls the square roots.",
+      "hypotheses": "The target separately requires the larger squared Schmidt coefficient to exceed one half and stay below one.",
+      "nonvacuity": "Three quarters lies in the interval and gives two distinct positive Schmidt coefficients for a normalized entangled input.",
+      "quantifiers": "For each real parameter in the open Schmidt interval, the ket is fixed by that parameter. The target quantifies over the full interval.",
+      "scope_and_credit": "Section Five, subsection B, opens with this exact Schmidt setup. A change of local Schmidt bases preserves the final usefulness test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family fails completeness. A single square Kraus operator with completeness is unitary and fails the separate non-unitality test.",
+      "clause": "kraus-channel-domain",
+      "conclusion": "The two Lean predicates enforce the same channel domain and cover any finite Kraus representation of a non-unital qubit channel.",
+      "definitions": "The Kraus representation gives complete positivity. The adjoint-first completeness sum ensures trace preservation. The reverse product sum is the image of the identity.",
+      "dependencies": "Section Two, subsection D, equations ten and eleven and the following non-unitality paragraph give the operator sum and the two distinct product orders.",
+      "hypotheses": "Each Kraus operator acts on a complex two dimensional qubit. The trace-preserving sum equals the identity and the image of the identity differs from it.",
+      "nonvacuity": "The channel resetting the input to the first basis state has a finite, trace-preserving Kraus representation and changes the identity.",
+      "quantifiers": "The target admits every natural number of Kraus matrices and every family indexed by that size, subject to the two channel premises.",
+      "scope_and_credit": "The full channel domain comes from the source setup. Its examples with specific Kraus forms impose no restrictions on the quantified domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity on Alice appears in every term. Adding redundant zero Kraus matrices on Bob leaves the one-sided output unchanged.",
+      "clause": "one-sided-output",
+      "conclusion": "The matrix produced by the frozen output definition is exactly the state shared after Alice retains her qubit and sends Bob his qubit.",
+      "definitions": "Each operator in the output sum tensors the identity on Alice with the given operator on Bob. The state between these operators is the initial density.",
+      "dependencies": "The output uses the initial outer product and the finite Kraus sum with the chosen order of the tensor factors.",
+      "hypotheses": "The input uses the Schmidt basis for each qubit and the hypotheses make the operation on the second qubit a channel.",
+      "nonvacuity": "A reset channel produces a product output with Alice retaining her original reduced state. The construction also admits the threshold witness in the fixed archive.",
+      "quantifiers": "For each permitted input and Kraus family, the output is uniquely specified by summing all its Kraus conjugations.",
+      "scope_and_credit": "Section Five, subsection B, fixes one transmitted qubit. The two transmitted qubits discussed in the conclusion belong to a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a magnitude of exactly one third the maximal average fidelity meets the classical bound, so the strict usefulness premise fails.",
+      "clause": "useful-universal-output",
+      "conclusion": "Equation nine gives equal singular magnitudes for zero deviation and the strict fidelity bound gives a magnitude greater than one third. Equation three puts all three canonical entries at its negative.",
+      "definitions": "The X, Y, Z matrices have the standard orientation. The trace pairs the first Pauli index with Alice and the second with Bob. The real part leaves the Hermitian trace unchanged.",
+      "dependencies": "Equations two and three give the correlation convention and canonical signs. Equations eight and nine give the deviation and fidelity criteria in the negative determinant case.",
+      "hypotheses": "The output is a two-qubit state by its input and channel premises. The operational comparison uses the optimal standard teleportation protocol.",
+      "nonvacuity": "For a successful resource the common magnitude is positive, so its correlation matrix has rank three. A reset output therefore fails this condition.",
+      "quantifiers": "For each output, there must exist one single-qubit unitary for each party and one real common magnitude above one third.",
+      "scope_and_credit": "The local-unitary characterization encodes the authors’ operational notion of useful universal teleportation. The frozen Lean definition takes that criterion directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trace-preserving setting zero displacement characterizes a unital map. The non-unital premise therefore permits a genuine displacement term.",
+      "clause": "bloch-matrix-and-displacement",
+      "conclusion": "The frozen channel matrix uses the requested real Bloch matrix and displacement entries with the ordered Pauli basis and the correct normalization.",
+      "definitions": "Each real Bloch coefficient is half the real trace against the chosen output Pauli matrix. The displacement applies the same rule to the image of the two dimensional identity.",
+      "dependencies": "The trace pairing and the Kraus action follow the source Pauli expansion and operator-sum convention. Lean uses zero-based indices in the same order.",
+      "hypotheses": "The channel action on each matrix is the same finite sum of Kraus conjugations used in the definition of the output.",
+      "nonvacuity": "Non-unital reset channels give nonzero displacement, so the image of the identity is a substantive input to the coordinate criterion.",
+      "quantifiers": "For every admissible channel the output Pauli index ranges over rows and the input Pauli index ranges over columns, both of size three.",
+      "scope_and_credit": "The source supplies the channel and Pauli conventions. The explicit Bloch-coordinate definitions belong to the editorial expression of its classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displacement multiplier vanishes at the Bell endpoint and the first two scales vanish at the product endpoint. The stated Schmidt interval excludes both.",
+      "clause": "three-columns-and-gram-matrix",
+      "conclusion": "The frozen matrix sets its columns in the stated order. Its transpose times itself is the Gram matrix of those columns.",
+      "definitions": "The first two columns scale by twice the product of the two Schmidt amplitudes. The third adds the displacement multiplied by twice the larger Schmidt weight minus one.",
+      "dependencies": "The output correlation transpose is the column matrix followed by the diagonal sign change on the second axis. The sign follows from the Pauli Y correlation of the Schmidt ket.",
+      "hypotheses": "The Schmidt basis is the one used for the input of the channel. The Pauli basis, column orientation, and Kraus representation are fixed for the calculation.",
+      "nonvacuity": "For an admissible Schmidt parameter the first two scales are strictly positive. The third column can reflect nonzero displacement.",
+      "quantifiers": "For every input and channel in the domain, the two Schmidt scalars, the three real columns, and their Gram matrix are determined.",
+      "scope_and_credit": "The column construction and the Gram matrix are editorial coordinates for the complete characterization explicitly requested by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at one ninth reaches the classical fidelity boundary and is excluded. A zero determinant or opposite orientation fails the claimed canonical form.",
+      "clause": "channelwise-biconditional",
+      "conclusion": "The local-unitary criterion gives equal squared lengths above one ninth and positive orientation of the column matrix. Those conditions recover a common magnitude above one third and a proper Pauli rotation to the negative isotropic form.",
+      "definitions": "The scalar is the first diagonal entry of the Gram matrix. Its equality with the scalar identity requires mutually orthogonal columns of equal squared length.",
+      "dependencies": "Pauli rotations induced by the two local unitaries preserve orientation. The negative sign on the Schmidt second axis flips the determinant from the column matrix to the output correlation matrix.",
+      "hypotheses": "The input lies strictly between the Schmidt endpoints. The channel is completely positive, trace preserving, and non-unital, acting only on Bob.",
+      "nonvacuity": "The reset channel supplies a rejected channel. The fixed concurrence result supplies successful examples above its threshold, with the success predicate shared by the two statements.",
+      "quantifiers": "For each admissible real input and each trace-preserving non-unital Kraus family, both directions of the same output criterion must hold.",
+      "scope_and_credit": "The authors ask for the entire family on page sixteen. The fixed concurrence result answers the separate existence and threshold question on page fifteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b61590cea637d5e0dfc33ff906d6ad1b88727eb9e9409e90bfe9d4a0f7b27bf8",
+  "repository": "lean4human/L4H-20261211-201217-4D89-ClassifyNonUnitalChannelsForUniversalQuantumTeleportation",
+  "reviewer_operation": "site-review-scaOsbQLpPmHfXJaK83XMfe4wgwXi_tZs60cwmEJ24Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors expressly ask for the complete single-channel classification on page sixteen. The earlier setup fixes the Schmidt input and the transmitted Bob qubit, and Section Two fixes channels and useful universal teleportation. The full domain and both directions of the per-channel claim are represented. In the chosen Pauli axes the transpose of the output correlation is the editorial column matrix with its second column negated. Thus the negative local canonical form yields the stated equality, strict squared threshold, and determinant sign. Conversely the same three conditions specify a proper local Pauli rotation to that canonical form. The distinct exact concurrence problem determines when successful channels exist.",
+  "source_digest": "b065f55d8dde8d1a894fa622099c7c3dfa3923f24ae0862f0db3019f07bd028c",
+  "target_id": "proposition"
+}
